@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ── PRIMARY SEO ── -->
+    <title>AppSec Iron Man — Hub | Cássio Batista Pereira</title>
+    <meta name="description" content="Segurança de aplicações pelo olhar do Homem de Ferro. Livro gratuito, curso de pós-graduação, site interativo e comunidade AppSec. Por Cássio Batista Pereira.">
+    <meta name="keywords" content="AppSec, Application Security, Iron Man, Homem de Ferro, DevSecOps, Threat Modeling, Vulnerability Management, Segurança de Aplicações, Cássio Batista Pereira, cassiodeveloper">
+    <meta name="author" content="Cássio Batista Pereira">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cassiodeveloper.com.br/IronMan/">
+    <!-- ── OPEN GRAPH (Facebook, LinkedIn, WhatsApp) ── -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cassiodeveloper.com.br/IronMan/">
+    <meta property="og:title" content="AppSec Iron Man — Hub | Cássio Batista Pereira">
+    <meta property="og:description" content="Segurança de aplicações pelo olhar do Homem de Ferro. Livro gratuito, apresentação interativa e curso de pós-graduação. PT-BR e EN-US.">
+    <meta property="og:image" content="https://cassiodeveloper.com.br/IronMan/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AppSec Iron Man Hub — Interface HUD temática Iron Man">
+    <meta property="og:site_name" content="Cássio Batista Pereira — AppSec">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <!-- ── TWITTER / X CARD ── -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cassiodeveloper">
+    <meta name="twitter:creator" content="@cassiodeveloper">
+    <meta name="twitter:title" content="AppSec Iron Man — Hub | Cássio Batista Pereira">
+    <meta name="twitter:description" content="Segurança de aplicações pelo olhar do Homem de Ferro. Livro, apresentação e curso — PT-BR e EN-US.">
+    <meta name="twitter:image" content="https://cassiodeveloper.com.br/IronMan/og-image.png">
+    <meta name="twitter:image:alt" content="AppSec Iron Man Hub — Interface HUD">
+    <!-- ── SCHEMA.ORG / JSON-LD ── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "AppSec Iron Man Hub",
+      "description": "Hub de produtos educacionais sobre Segurança de Aplicações com temática Iron Man.",
+      "url": "https://cassiodeveloper.com.br/IronMan/",
+      "author": {
+        "@type": "Person",
+        "name": "Cássio Batista Pereira",
+        "url": "https://cassiodeveloper.com.br",
+        "sameAs": [
+          "https://linktr.ee/cassiodeveloper",
+          "https://www.youtube.com/c/@CassioBatistaPereira",
+          "https://x.com/cassiodeveloper"
+        ]
+      },
+      "about": [
+        { "@type": "Thing", "name": "Application Security" },
+        { "@type": "Thing", "name": "DevSecOps" },
+        { "@type": "Thing", "name": "Threat Modeling" }
+      ]
+    }
+    </script>
+    <!-- ── FAVICON ── -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23030810'/><polygon points='16,4 22,10 22,22 16,28 10,22 10,10' fill='none' stroke='%2300ccff' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%2300ccff'/></svg>">
+    <!-- ── FONTS ── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body data-mode="attack" data-lang="pt">
+    <div class="bg-ambient"></div>
+    <div class="bg-grid"></div>
+    <div class="scanlines"></div>
+    <div class="xh xh-h"></div>
+    <div class="xh xh-v"></div>
+    <div class="rings">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+    </div>
+    <div class="ticks" id="ticksEl"></div>
+    <div class="stage">
+      <div class="card-wrap" id="cw">
+        <div class="card-body floating" id="cb">
+          <div class="card hb hglow" id="mc">
+            <div class="ctlb hb"></div>
+            <div class="cbrb hb"></div>
+            <div class="card-scan"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hud htl hc" id="hTL"></div>
+    <div class="hud htr hc" id="hTR"></div>
+    <div class="hud hbl hc" id="hBL"></div>
+    <div class="hud hbr hc" id="hBR"></div>
+    <div class="hud-line hl-top"></div>
+    <div class="hud-line hl-bot"></div>
+    <div class="mode-bar">
+      <div class="mode-label hc" id="ml"></div>
+    </div>
+    <div class="eye eye-l"><div class="eye-fill"></div></div>
+    <div class="eye eye-r"><div class="eye-fill"></div></div>
+    <div class="pcount hc">
+      <span class="pcount-cur" id="pcCur">01</span>
+      <span class="pcount-sep">——</span>
+      <span class="pcount-tot" id="pcTot">03</span>
+    </div>
+    <div class="vignette"></div>
+    <svg class="helmet-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M280,175 Q620,118 960,108 Q1300,118 1640,175" fill="none" stroke="rgba(150,185,215,.15)" stroke-width="1"/>
+      <path d="M905,0 L928,72 L947,90 L960,96 L973,90 L992,72 L1015,0" fill="none" stroke="rgba(150,185,215,.22)" stroke-width="1.2"/>
+      <circle cx="960" cy="98" r="2.5" fill="rgba(150,185,215,.28)"/>
+      <circle cx="928" cy="73" r="1.5" fill="rgba(150,185,215,.18)"/>
+      <circle cx="992" cy="73" r="1.5" fill="rgba(150,185,215,.18)"/>
+      <line x1="0" y1="245" x2="245" y2="265" stroke="rgba(150,185,215,.1)" stroke-width=".8"/>
+      <line x1="0" y1="390" x2="230" y2="402" stroke="rgba(150,185,215,.07)" stroke-width=".8"/>
+      <line x1="0" y1="535" x2="220" y2="544" stroke="rgba(150,185,215,.06)" stroke-width=".8"/>
+      <line x1="0" y1="665" x2="215" y2="670" stroke="rgba(150,185,215,.06)" stroke-width=".8"/>
+      <path d="M55,640 L195,628 L205,705 L55,722" fill="none" stroke="rgba(150,185,215,.06)" stroke-width=".8"/>
+      <circle cx="248" cy="263" r="2" fill="rgba(150,185,215,.2)"/>
+      <circle cx="232" cy="400" r="1.5" fill="rgba(150,185,215,.15)"/>
+      <line x1="1920" y1="245" x2="1675" y2="265" stroke="rgba(150,185,215,.1)" stroke-width=".8"/>
+      <line x1="1920" y1="390" x2="1690" y2="402" stroke="rgba(150,185,215,.07)" stroke-width=".8"/>
+      <line x1="1920" y1="535" x2="1700" y2="544" stroke="rgba(150,185,215,.06)" stroke-width=".8"/>
+      <line x1="1920" y1="665" x2="1705" y2="670" stroke="rgba(150,185,215,.06)" stroke-width=".8"/>
+      <path d="M1865,640 L1725,628 L1715,705 L1865,722" fill="none" stroke="rgba(150,185,215,.06)" stroke-width=".8"/>
+      <circle cx="1672" cy="263" r="2" fill="rgba(150,185,215,.2)"/>
+      <circle cx="1688" cy="400" r="1.5" fill="rgba(150,185,215,.15)"/>
+      <line x1="145" y1="125" x2="310" y2="105" stroke="rgba(150,185,215,.1)" stroke-width=".7"/>
+      <line x1="1775" y1="125" x2="1610" y2="105" stroke="rgba(150,185,215,.1)" stroke-width=".7"/>
+      <path d="M390,978 Q640,955 960,960 Q1280,955 1530,978" fill="none" stroke="rgba(150,185,215,.1)" stroke-width=".8"/>
+      <circle cx="960" cy="960" r="2" fill="rgba(150,185,215,.15)"/>
+      <line x1="320" y1="1020" x2="450" y2="990" stroke="rgba(150,185,215,.07)" stroke-width=".7"/>
+      <line x1="1600" y1="1020" x2="1470" y2="990" stroke="rgba(150,185,215,.07)" stroke-width=".7"/>
+    </svg>
+    <button class="nav-btn nbp hc hb" id="pb" aria-label="Produto anterior">&#9664;</button>
+    <button class="nav-btn nbn hc hb" id="nb" aria-label="Próximo produto">&#9654;</button>
+    <div class="dots" id="dotsEl" role="tablist" aria-label="Produtos"></div>
+    <div class="sweep" id="sw"></div>
+    <div class="lang hb" role="group" aria-label="Idioma">
+      <button class="lb on" id="bPT" onclick="setLang('pt')" aria-pressed="true">PT-BR</button>
+      <button class="lb" id="bEN" onclick="setLang('en')" aria-pressed="false">EN-US</button>
+    </div>
+    <div class="credit hc">@cassiodeveloper // APPSEC IRON MAN</div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
